@@ -1,0 +1,104 @@
+/* ============================================
+   PIRATE SPARKS - Design Tokens (Monocromatico)
+   ============================================ */
+
+:root {
+  /* -- Cores Base (Escala de cinza) -- */
+  --color-bg-deep: #09090b;
+  --color-bg-primary: #0c0c0e;
+  --color-bg-secondary: #131316;
+  --color-bg-tertiary: #1a1a1f;
+  --color-bg-card: #141417;
+  --color-bg-card-hover: #1c1c21;
+  --color-bg-modal: #101013;
+
+  /* -- Cor de Destaque (uma so, sutil) -- */
+  --color-accent-cyan: #a0a0b0;
+  --color-accent-magenta: #888898;
+  --color-accent-purple: #78788a;
+  --color-accent-green: #6fcc8a;
+  --color-accent-orange: #d4a054;
+  --color-accent-red: #cc5f5f;
+  --color-accent-yellow: #c4b45c;
+
+  /* -- Gradientes (sutis, quase flat) -- */
+  --gradient-primary: linear-gradient(135deg, #d0d0d8 0%, #a0a0b0 100%);
+  --gradient-card: linear-gradient(145deg, rgba(20, 20, 23, 0.95), rgba(12, 12, 14, 0.98));
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  --gradient-success: linear-gradient(135deg, #6fcc8a, #4da868);
+  --gradient-danger: linear-gradient(135deg, #cc5f5f, #a04545);
+  --gradient-warning: linear-gradient(135deg, #d4a054, #b88840);
+  --gradient-sidebar: linear-gradient(180deg, #0c0c0e 0%, #101013 100%);
+
+  /* -- Texto -- */
+  --color-text-primary: #dcdce0;
+  --color-text-secondary: #808090;
+  --color-text-muted: #505060;
+  --color-text-accent: #c8c8d0;
+
+  /* -- Bordas -- */
+  --color-border: rgba(255, 255, 255, 0.06);
+  --color-border-hover: rgba(255, 255, 255, 0.12);
+  --color-border-active: rgba(255, 255, 255, 0.2);
+
+  /* -- Sombras (sem glow colorido) -- */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-glow-cyan: 0 0 12px rgba(255, 255, 255, 0.04);
+  --shadow-glow-magenta: 0 0 12px rgba(255, 255, 255, 0.04);
+  --shadow-glow-purple: 0 0 12px rgba(255, 255, 255, 0.04);
+
+  /* -- Tipografia -- */
+  --font-primary: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+
+  /* -- Espacamento -- */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* -- Bordas -- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* -- Transicoes -- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+  --transition-spring: 400ms cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* -- Z-index -- */
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal-backdrop: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+
+  /* -- Layout -- */
+  --sidebar-width: 250px;
+  --header-height: 60px;
+}

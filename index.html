@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pirate Sparks - Hub centralizado de gerenciamento de biblioteca de jogos. Organize, execute e acompanhe seus jogos com estilo.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Pirate Sparks | Game Hub</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img src="assets/logo.png" alt="Pirate Sparks" class="sidebar__logo">
+        <span class="sidebar__title">PIRATE SPARKS</span>
+      </div>
+
+      <nav class="sidebar__nav">
+        <div class="nav-item nav-item--active" data-view="library">
+          <span class="nav-item__icon">&#127918;</span>
+          Biblioteca
+          <span class="nav-item__badge" id="game-count-badge" style="display:none">0</span>
+        </div>
+        <div class="nav-item" data-view="dashboard">
+          <span class="nav-item__icon">&#128202;</span>
+          Dashboard
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-item" onclick="UI.openAddModal()">
+          <span class="nav-item__icon">&#10010;</span>
+          Adicionar Jogo
+        </div>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="hw-info" id="hw-info">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== OVERLAY MOBILE ========== -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ========== MAIN ========== -->
+    <main class="main">
+      <!-- Header -->
+      <header class="header">
+        <div class="header__left">
+          <button class="menu-toggle" id="menu-toggle">&#9776;</button>
+          <h1 class="header__title" id="header-title">Minha Biblioteca</h1>
+        </div>
+
+        <div class="header__search">
+          <span class="header__search-icon">&#128269;</span>
+          <input type="text" class="header__search-input" id="search-input"
+                 placeholder="Buscar jogos..." autocomplete="off">
+        </div>
+
+        <div class="header__right">
+          <select class="form-input" id="sort-select"
+                  style="width: auto; padding: 8px 36px 8px 12px; font-size: 0.8rem; background: var(--color-bg-secondary);">
+            <option value="name">A-Z</option>
+            <option value="recent">Recentes</option>
+            <option value="playtime">Mais Jogados</option>
+            <option value="last-played">Jogou por Ultimo</option>
+          </select>
+          <button class="btn btn--primary" id="btn-add-game">
+            &#10010; Adicionar
+          </button>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <div class="content">
+        <!-- VIEW: Library -->
+        <section class="view view--active" id="view-library">
+          <div class="games-grid" id="games-grid">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- VIEW: Dashboard -->
+        <section class="view" id="view-dashboard">
+          <!-- Renderizado via JS -->
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========== MODAIS ========== -->
+
+  <!-- Modal: Add/Edit Game -->
+  <div class="modal-backdrop" id="game-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modal-title">&#10010; Adicionar Jogo</h3>
+        <button class="modal__close">&#10005;</button>
+      </div>
+      <div class="modal__body">
+        <form id="game-form" onsubmit="event.preventDefault()">
+          <!-- Nome + Autocomplete -->
+          <div class="form-group" style="position: relative;">
+            <label class="form-group__label" for="input-name">
+              Nome do Jogo <span>*</span>
+            </label>
+            <input type="text" class="form-input" id="input-name"
+                   placeholder="Digite o nome... (ex: Elden Ring, GTA V, Valorant)" maxlength="100" autocomplete="off">
+            <div class="form-error" id="input-name-error"></div>
+            <!-- Dropdown de sugestoes -->
+            <div id="name-suggestions" style="position: absolute; top: 100%; left: 0; right: 0; z-index: 100; max-height: 200px; overflow-y: auto;"></div>
+          </div>
+
+          <!-- Indicador de auto-preenchimento -->
+          <div id="auto-fill-info" style="display: none; align-items: center; gap: 6px; padding: 8px 12px; margin-bottom: var(--space-md); background: rgba(0, 230, 118, 0.08); border: 1px solid rgba(0, 230, 118, 0.2); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--color-accent-green);">
+          </div>
+
+          <!-- Descricao -->
+          <div class="form-group">
+            <label class="form-group__label" for="input-description">
+              Descricao
+            </label>
+            <textarea class="form-input" id="input-description"
+                      placeholder="Uma breve descricao do jogo..." rows="2" maxlength="300"></textarea>
+          </div>
+
+          <!-- Link Steam -->
+          <div class="form-group">
+            <label class="form-group__label" for="input-steam-link">
+              Link da Steam
+            </label>
+            <input type="url" class="form-input" id="input-steam-link"
+                   placeholder="Cole o link da Steam aqui para importar capa e descricao" autocomplete="off">
+            <p style="font-size: 0.65rem; color: var(--color-text-muted); margin-top: 4px;">
+              Ex: https://store.steampowered.com/app/1245620/ELDEN_RING/
+            </p>
+            <!-- Preview da imagem da Steam -->
+            <div id="steam-preview" style="display: none; margin-top: var(--space-sm);"></div>
+          </div>
+
+          <!-- Caminho do Executavel -->
+          <div class="form-group">
+            <label class="form-group__label" for="input-exe-path">
+              Caminho do Executavel (.exe)
+            </label>
+            <input type="text" class="form-input" id="input-exe-path"
+                   placeholder="C:\Games\MeuJogo\game.exe">
+            <div class="form-error" id="input-exe-path-error"></div>
+          </div>
+
+          <!-- Genero -->
+          <div class="form-group">
+            <label class="form-group__label" for="input-genre">Genero</label>
+            <select class="form-input" id="input-genre">
+              <option value="Acao">Acao</option>
+              <option value="Aventura">Aventura</option>
+              <option value="RPG">RPG</option>
+              <option value="FPS">FPS</option>
+              <option value="Estrategia">Estrategia</option>
+              <option value="Esporte">Esporte</option>
+              <option value="Corrida">Corrida</option>
+              <option value="Simulacao">Simulacao</option>
+              <option value="Indie">Indie</option>
+              <option value="Terror">Terror</option>
+              <option value="Puzzle">Puzzle</option>
+              <option value="Outros" selected>Outros</option>
+            </select>
+          </div>
+
+          <!-- Cover Icon -->
+          <div class="form-group">
+            <label class="form-group__label">Icone do Jogo</label>
+            <div class="cover-selector" id="cover-selector">
+              <!-- Renderizado via JS -->
+            </div>
+          </div>
+
+          <!-- Requisitos de Hardware (para RF-05) - Auto-detect -->
+          <div class="form-group">
+            <label class="form-group__label" style="margin-bottom: var(--space-sm);">
+              &#128187; Requisitos Minimos (Meu PC Roda?)
+            </label>
+            <p style="font-size: 0.7rem; color: var(--color-accent-cyan); margin-bottom: var(--space-md); display: flex; align-items: center; gap: 6px;">
+              &#128161; Digite o nome do jogo acima - se ele estiver no nosso banco de dados, os requisitos serao preenchidos automaticamente!
+            </p>
+            <div class="form-row">
+              <div>
+                <label class="form-group__label" for="input-cpu" style="font-size: 0.7rem; color: var(--color-text-muted);">CPU</label>
+                <input type="text" class="form-input" id="input-cpu"
+                       placeholder="Auto ou manual">
+              </div>
+              <div>
+                <label class="form-group__label" for="input-gpu" style="font-size: 0.7rem; color: var(--color-text-muted);">GPU</label>
+                <input type="text" class="form-input" id="input-gpu"
+                       placeholder="Auto ou manual">
+              </div>
+            </div>
+            <div style="margin-top: var(--space-sm);">
+              <label class="form-group__label" for="input-ram" style="font-size: 0.7rem; color: var(--color-text-muted);">RAM (GB)</label>
+              <input type="number" class="form-input" id="input-ram"
+                     placeholder="Auto ou manual" min="0" max="256">
+              <div class="form-error" id="input-ram-error"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" data-action="cancel">Cancelar</button>
+        <button class="btn btn--primary" id="btn-save-game">&#10003; Salvar Jogo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar Exclusao -->
+  <div class="modal-backdrop" id="delete-modal">
+    <div class="modal confirm-dialog" style="max-width: 420px;">
+      <div class="modal__header">
+        <h3 class="modal__title">&#9888; Confirmar Exclusao</h3>
+        <button class="modal__close">&#10005;</button>
+      </div>
+      <div class="modal__body">
+        <div class="confirm-dialog__icon">&#128465;</div>
+        <p class="confirm-dialog__text">
+          Tem certeza que deseja remover
+          <strong class="confirm-dialog__name" id="delete-game-name"></strong>
+          da sua biblioteca?
+        </p>
+        <p style="color: var(--color-text-muted); font-size: var(--text-xs); margin-top: var(--space-sm);">
+          Esta acao nao pode ser desfeita. O tempo de jogo registrado sera perdido.
+        </p>
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" data-action="cancel">Cancelar</button>
+        <button class="btn btn--danger" id="btn-confirm-delete">&#128465; Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Compatibilidade -->
+  <div class="modal-backdrop" id="compat-modal">
+    <div class="modal" style="max-width: 500px;">
+      <div class="modal__header">
+        <h3 class="modal__title">&#128187; Meu PC Roda?</h3>
+        <button class="modal__close">&#10005;</button>
+      </div>
+      <div class="modal__body" id="compat-body">
+        <!-- Renderizado via JS -->
+      </div>
+      <div class="modal__footer">
+        <button class="btn btn--secondary" data-action="cancel">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts (ordem importa) -->
+  <script src="js/store.js"></script>
+  <script src="js/hardware.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/launcher.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
